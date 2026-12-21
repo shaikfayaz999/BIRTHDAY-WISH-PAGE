@@ -3,6 +3,8 @@
 A creative and interactive birthday greeting website developed using HTML, CSS, and JavaScript. This project provides a beautiful digital birthday surprise with an interactive gift-box introduction, background music, a customized background, and animated falling stars.
 
 
+🌐 **Live Demo:** [Open the Birthday Wish Page](https://letter-klfs.vercel.app/)
+
 📂 **GitHub Repository:** https://github.com/shaikfayaz999/BIRTHDAY-WISH-PAGE
 
 ---
@@ -113,15 +115,7 @@ The main content is initially hidden using CSS:
 
 JavaScript identifies the gift-box element and attaches a click event listener.
 
-```javascript
-giftBox.addEventListener('click', () => {
-    bgMusic.play();
-    introScreen.style.display = 'none';
-    mainContent.style.display = 'block';
-    resizeCanvas();
-    animateStars();
-});
-```
+The gift is a button, so it can be opened with a mouse, touch, or the keyboard. If the browser blocks playback, the greeting still opens.
 
 When the user clicks the gift box:
 
@@ -162,18 +156,7 @@ The `requestAnimationFrame()` method continuously schedules animation updates, p
 
 ### Step 4: Screen Resizing
 
-The canvas dimensions are adjusted according to the browser window.
-
-```javascript
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-
-window.addEventListener('resize', resizeCanvas);
-```
-
-This helps the animation adapt when the browser window changes size.
+The canvas uses the current viewport dimensions before the first frame and reseeds the stars on resize. The greeting respects the visitor’s reduced-motion preference.
 
 ## 💻 7. How to Download the Project
 
@@ -271,7 +254,7 @@ General deployment steps:
 5. Keep the root directory as the repository root.
 6. Deploy the project.
 
-After deployment, Vercel generates a public URL that can be shared with anyone.
+The existing Vercel production deployment is [letter-klfs.vercel.app](https://letter-klfs.vercel.app/).
 
 ## 🔮 11. Future Enhancements
 
