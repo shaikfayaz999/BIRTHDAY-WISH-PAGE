@@ -27,15 +27,35 @@
       z-index: 10;
     }
 
-    .intro-screen img {
+    .gift-button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .gift-button img {
+      display: block;
       width: 150px;
       height: 150px;
-      cursor: pointer;
       transition: transform 0.3s ease;
     }
 
-    .intro-screen img:hover {
+    .gift-button:hover img,
+    .gift-button:focus-visible img {
       transform: scale(1.1);
+    }
+
+    .gift-button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift-button img { transition: none; }
+      .gift-button:hover img,
+      .gift-button:focus-visible img { transform: none; }
     }
 
     /* MAIN CONTENT BACKGROUND */
@@ -69,7 +89,9 @@
 
   <!-- Intro Gift Box -->
   <div class="intro-screen">
-    <img src="gift-box.png" alt="Click to Open" id="giftBox">
+    <button class="gift-button" id="giftBox" type="button" aria-label="Open birthday gift">
+      <img src="gift-box.png" alt="">
+    </button>
   </div>
 
   <!-- Background Music -->
@@ -79,10 +101,10 @@
   </audio>
 
   <!-- Main Page Content -->
-  <div class="main-content" id="mainContent">
-    <canvas id="starCanvas"></canvas>
+  <main class="main-content" id="mainContent" tabindex="-1" aria-label="Happy birthday">
+    <canvas id="starCanvas" aria-hidden="true"></canvas>
     <!-- You can add any custom HTML content here -->
-  </div>
+  </main>
 
   <!-- Star Animation Script -->
   <script>
@@ -93,24 +115,31 @@
     const canvas = document.getElementById('starCanvas');
     const ctx = canvas.getContext('2d');
 
-    // Show main content & play music
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let stars = [];
+
+    // Revealing the greeting must still work if audio is unavailable.
     giftBox.addEventListener('click', () => {
-      bgMusic.play();
       introScreen.style.display = 'none';
       mainContent.style.display = 'block';
+      mainContent.focus({ preventScroll: true });
+      bgMusic.play().catch(() => {});
+
+      if (!ctx || reducedMotion) return;
       resizeCanvas();
       animateStars();
-    });
+    }, { once: true });
 
     // Star class
     class Star {
       constructor() {
         this.reset();
+        this.y = Math.random() * canvas.height;
       }
 
       reset() {
         this.x = Math.random() * canvas.width;
-        this.y = Math.random() * -canvas.height;
+        this.y = -3;
         this.radius = Math.random() * 2 + 1;
         this.speed = Math.random() * 1 + 0.5;
         this.opacity = Math.random() * 0.5 + 0.5;
@@ -129,14 +158,15 @@
       }
     }
 
-    const stars = Array.from({ length: 150 }, () => new Star());
-
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      stars = Array.from({ length: 150 }, () => new Star());
     }
 
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', () => {
+      if (stars.length) resizeCanvas();
+    });
 
     function animateStars() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
