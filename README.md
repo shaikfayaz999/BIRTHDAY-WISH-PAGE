@@ -2,7 +2,6 @@
 
 A creative and interactive birthday greeting website developed using HTML, CSS, and JavaScript. This project provides a beautiful digital birthday surprise with an interactive gift-box introduction, background music, a customized background, and animated falling stars.
 
-🌐 **Live Demo:** https://letter-ivory-delta.vercel.app/
 
 📂 **GitHub Repository:** https://github.com/shaikfayaz999/BIRTHDAY-WISH-PAGE
 
@@ -45,7 +44,6 @@ Traditional birthday wishes are usually shared through text messages or social m
 
 6. **Responsive Viewport:** Uses the viewport meta tag to support different screen sizes.
 
-7. **Online Deployment:** The project is hosted online using Vercel.
 
 ## 🛠️ 4. Technologies Used
 
@@ -252,18 +250,17 @@ This is a frontend-only static website. It does not require:
 
 ## 🎮 9. How to Use the Application
 
-1. Open the live website or run the project locally.
+1. Open `index.html` or run the project locally.
 2. Wait for the introductory gift-box screen to appear.
 3. Click the gift box.
 4. The main screen will be displayed.
 5. Background music starts playing.
 6. Enjoy the animated falling-star experience.
 
-**Live Application:** https://letter-ivory-delta.vercel.app/
 
 ## 🌐 10. Deployment
 
-The project is deployed using Vercel.
+You can deploy this static site using Vercel.
 
 General deployment steps:
 
